@@ -1,3 +1,18 @@
+# FrameWork
+
+   * 1、底层开发 核心配置
+      * a、软件开发环境：开发板源码，jdk版本与配置
+      * b、硬件开发环境：Android开发板(芯片datasheet)
+   * 2、Android底层开发
+      * a、安装Ubuntu系统
+      * b、配置开发环境: sudo apt get install git-core...
+      * c、下载JDK 6u45 Linux bin 版本
+   * 3、Android 源码编译:
+      * a、boot和kernel: lichee.tar.gz
+      * b、编译boot.h和内核还有Android yu
+      * c、查看lichee内核目录，运行此脚本，使用sun6i_fiber，使用当前命令编译boot和kernel(./build.sh -p sun61)fiber)a31s -v boot_v1.0)
+      * d、编译Android,在Android目录下 .build/envsetup.sh,将boot和kernel copy到指定目录，编译生成的库和二进制，pac命令进行烧入打包
+
 **一 AMS**
 
    * 1、ActivityThread源码
@@ -19,7 +34,7 @@ AMS通过attachApplication将ApplicationThread绑定到AMS.ApplicationThread是A
       * C: decorview是根布局里面有一个ContentViewGroup是加载layout的。
       * D: 加载layout之后，透过windowmanager把window添加进去显示到界面上。
 
-**一 PMS**
+**二 PMS**
 
    * 1、PMS的结构
       * A: IPackageManager.aidl：接口，定义了服务端和客户端之间通信的函数方法。
@@ -41,7 +56,7 @@ AMS通过attachApplication将ApplicationThread绑定到AMS.ApplicationThread是A
       * I: installerPackageLI检查包的完整性、SDK版本、签名、共享库、设置权限等等，检查安装环境是否满足等。进一步安装
       * J: 最终通过binder进入install进程，安装完成
 
-**一 WMS**
+**三 WMS**
 
    * 1、窗口管理
       * a:wms是窗口管理者，他负责窗口的启动，添加和删除，另外窗口的大小和层级也是由WMS运行管理的，窗口管理的成员由DisplayContent、WinidowToken和WindowState。
@@ -58,6 +73,9 @@ AMS通过attachApplication将ApplicationThread绑定到AMS.ApplicationThread是A
   * IMS(输入法管理服务)中每一个输入法窗口都对应有一个Binder对象，Binder对象在WMS又对应有一个WindowToken对象
   * 壁纸管理服务(WallpaperManagerService)，每一个壁纸窗口都对应有一个Binder对象，Binder对象在WMS又对应有一个WindowToken对象
   * 无论AppWindowToken还是WindowToken都是用来描述一组有相同令牌的口令，每一个窗口都是通过WindowState来描述.
+
+
+# 基础知识
 
 **一 SharedPreference**
 
