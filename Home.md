@@ -18,6 +18,7 @@ AMS通过attachApplication将ApplicationThread绑定到AMS.ApplicationThread是A
       * B: setContentView初始化decorView,decoview是phonewindow变量继承自FrameLayout。
       * C: decorview是根布局里面有一个ContentViewGroup是加载layout的。
       * D: 加载layout之后，透过windowmanager把window添加进去显示到界面上。
+
 **一 PMS**
 
    * 1、PMS的结构
@@ -39,6 +40,24 @@ AMS通过attachApplication将ApplicationThread绑定到AMS.ApplicationThread是A
       * H: copyFile，拷贝完成之后执行processPendingInstall,开始真正的安装
       * I: installerPackageLI检查包的完整性、SDK版本、签名、共享库、设置权限等等，检查安装环境是否满足等。进一步安装
       * J: 最终通过binder进入install进程，安装完成
+
+**一 WMS**
+
+   * 1、窗口管理
+      * a:wms是窗口管理者，他负责窗口的启动，添加和删除，另外窗口的大小和层级也是由WMS运行管理的，窗口管理的成员由DisplayContent、WinidowToken和WindowState。
+   * 2、窗口动画
+      * 窗口间进行切换时，使用窗口动画显得更炫一些，动画是由WMS子系统(WindowAnimator)来负责的
+   * 3、输入系统的中转站
+      * 通过对窗口的触摸从而产生触摸事件，InputManagerService(IMS)会对触摸事件进行处理
+   * 4、Surface管理
+      * 窗口不具备绘制功能，因此WMS为每个窗口分配Surface来绘制
+* A WMS计算Activity窗口大小的过程
+  * WNS根据屏幕大小决定Activity窗口大小，Activity窗口上方状态栏，之外都是内容区域(显示窗口区域)-内容边衬区域-四元组content-left、top、right、bottom，用来描述内容区域与窗口区域的边界距离
+* B WMS对窗口的组织方式(堆栈形式组织）
+  * 每一个Activity组件在AMS中都对应有一个ActivityRecord对象，每一个ActivityRecord对象在WMS中都对应有一个AppWindowToken对象
+  * IMS(输入法管理服务)中每一个输入法窗口都对应有一个Binder对象，Binder对象在WMS又对应有一个WindowToken对象
+  * 壁纸管理服务(WallpaperManagerService)，每一个壁纸窗口都对应有一个Binder对象，Binder对象在WMS又对应有一个WindowToken对象
+  * 无论AppWindowToken还是WindowToken都是用来描述一组有相同令牌的口令，每一个窗口都是通过WindowState来描述.
 
 **一 SharedPreference**
 
