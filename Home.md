@@ -1,4 +1,4 @@
-一 AMS
+**一 AMS**
 
    * 1、ActivityThread源码
 ActivityThread的main方法是一个App的真正的入口，MainLooper在main方法创建.
@@ -18,7 +18,7 @@ AMS通过attachApplication将ApplicationThread绑定到AMS.ApplicationThread是A
       * B: setContentView初始化decorView,decoview是phonewindow变量继承自FrameLayout。
       * C: decorview是根布局里面有一个ContentViewGroup是加载layout的。
       * D: 加载layout之后，透过windowmanager把window添加进去显示到界面上。
-一 PMS
+**一 PMS**
 
    * 1、PMS的结构
       * A: IPackageManager.aidl：接口，定义了服务端和客户端之间通信的函数方法。
@@ -40,11 +40,11 @@ AMS通过attachApplication将ApplicationThread绑定到AMS.ApplicationThread是A
       * I: installerPackageLI检查包的完整性、SDK版本、签名、共享库、设置权限等等，检查安装环境是否满足等。进一步安装
       * J: 最终通过binder进入install进程，安装完成
 
-一 SharedPreference
+**一 SharedPreference**
 
     * 1、commit相对于apply效率较低，commit直接是向物理介质写入内容，而apply是先同步将内容提交到内存，然后再异步向物理介质写入内容。
     * 2、apply没有返回值，异步操作，第一部写入内存，第二步写入物理磁盘。commit同步操作，有返回值。
-二 HashMap
+**二 HashMap**
 
     * 1、jdk1.7数组+链表（16个元素）,jdk1.8数组+链表（8个元素）+红黑树,超过8个元素转化红黑树。
     * 2、扩容机制，出现hash碰撞且到达0.75因子。
@@ -86,7 +86,7 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
 第一阶段主要包含依赖于CPU的体系结构硬件初始化的代码，通常都用汇编语言来实现（基本硬件设备初始化，为第二阶段准备RAM空间）。
 第二阶段通常用C语言完成，以便实现更复杂的功能，也使程序有更好的可读性和可移植性。
 
-五 JVM
+**五 JVM**
 
    * 1、一套自字节码指令集、一组寄存器、一个栈、一个垃圾回收、堆和一个存储方法域。
    * 2、内存空间（方法区 堆 方法栈 本地方法栈 PC寄存器）。
@@ -106,17 +106,17 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
 它确保指令重排序时不会把其后面的指令排到内存屏障之前的位置，也不会把前面的指令排到内存屏障的后面；
 即在执行到内存屏障这句指令时，在它前面的操作已经全部完成
 
-六 ArrayList LinkedList
+**六 ArrayList LinkedList**
 
    * 1、ArrayList快速随机访问（RandomAcess）内存地址不连续；LinkedList增删快，查询慢，是由于链表支持顺序访问，内存地址连续。
 
-七 动态字节码 BCEL、Javassist、ASM、CGLib
+**七 动态字节码 BCEL、Javassist、ASM、CGLib**
 
    * 1、在ASM代码实现里，最主要的就是访问中模式。
    * 2、classReader是ASM入口：传入一个classvistor，这个vistor实现vistuethod。
    * 3、Instrument是JVM提供的一个可以修改已加载类文件的类库，tansform方法会在类文件被加载时调用。
 
-八 Synchronized、Lock、ThreadLocal、Volatile
+**八 Synchronized、Lock、ThreadLocal、Volatile**
 
 * A: Synchronized
    * 1、synchronized底层是通过监视器的enter和exit实现，monitor监视器锁，线程执行monitor enter指令获取权。
@@ -140,7 +140,7 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
    * 2、同步阻塞: lock-锁池
    * 3、其它阻塞: 执行sleep或join方法时、或者发生了I/O请求时，jvm会把该线程置为阻塞状态
 
-九 网络七层架构
+**九 网络七层架构**
 
    * 1、物理层: 定义物理设备标准、网线接口类型、传输速率、比特率
    * 2、数据链路层: 主要是从物理层接受数据，进行mac地址解析封装
@@ -150,7 +150,7 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
    * 6、表示层: 对数据解析加密
    * 7、应用层: ftp（文件下载）等
 
-十 TCP三次握手
+**十 TCP三次握手**
 
    * 1、主机A发送位码syn=1，随机产生seq number=12345数据包到服务器,主机B由syn=1知道，A要求建立连接
    * 2、主机B收到消息后向A发送 ack =number syn=1 ack=1 随机产生seq54321包
@@ -158,13 +158,13 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
 * A: 断开四次握手
    * 1、tcp半关闭造成的断开需要四次握手，tcp是双全工（数据在两个方向同时传输），所以进行关闭时，每次都得需要单独关闭，单方向就是半关闭。
 
-十一 HTTP原理
+**十一 HTTP原理**
 
    * 1、地址解析、协议名http、主机名、端口号
    * 2、封装http请求数据包
    * 3、封装tcp包，并建立连接
 
-十二 HTTPS原理
+**十二 HTTPS原理**
 
    * 1、服务器将携带的公钥向数字证书机构申请证书。
    * 2、数字证书机构用自己的私钥对公钥签名颁发证书，并返回给服务器。
@@ -175,7 +175,7 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
    * 7、解密后服务器发送握手消息给客户端。
    * 8、客户端接受握手消息，握手结束，双方确定加密算法(使用随机串确定的对称性加密)，开始传输。
 
-十三 TCP和UDP
+**十三 TCP和UDP**
 
    * 1、udp无需三次握手，头部开销小是有八字节，在传输数据报文时很高效。并把所有接受的消息都放到缓冲区队列中，因此接受数据更方便
    * 2、tcp粘包指发送方发送的数九到接收方时粘成包了
@@ -186,7 +186,7 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
    * 3、使用确认和计时器来检测和纠正丢包或延时
    * 4、tcp头部为20字节
 
-十四 Java泛型
+**十四 Java泛型**
 
    * 1、类型通配符: 一般使用？代替的类型参数
    * 2、类型擦除(伪泛型): Java中的泛型都是在编译层次实现的，在生成的Java子字节码中是不包含泛型中的类型信息。
@@ -196,11 +196,11 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
    * 4、<? extends E> 声明类型的上限，类型可能是指定类型，也有可能是此类型的子类
    * 5、<? super E> 声明类型的下限，类型可能是指定类型，也有可能是此类型的父类
 
-十四 Java 装箱和拆箱
+**十四 Java 装箱和拆箱**
    * 1、装箱: 就是把包装器类型转换基本数据类型 如 Integer i = 10;
    * 2、拆箱: 就是把基本数据类型转换为包装器类型 如 int n = i;
 
-十五 JNI基础
+**十五 JNI基础**
 
    * 1、jni原理
      * A：JavaVM：是java虚拟机在JNI层的代表,jni全局只有一个
@@ -208,19 +208,19 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
      * a：调用java函数：jnieny代表了java执行环境,能够使用jnieny调用java代码
      * b: 操作java代码: java对象传入jni层就是jobject
 
-十六 Okio
+**十六 Okio**
 
    * 1、以Segment作为存储结构，移动segment引用，不用copy数据（一个缓冲区到另一个缓冲区）。
    * 2、segment能通过split()进行分割，可实现数据共享。
    * 3、Source对应输入流，Sink对应输出流
 
-十七 BroadCast
+**十七 BroadCast**
 
    * 1、LocalBroadCast是应用内，基于Handler实现的通讯。
    * 2、BroadCast是全局的。基于Binder实现通讯。
    * 3、静态注册会一直存在，动态则是代码注册和注销。
 
-十八 Camera
+**十八 Camera**
 
    * 1、相机模组由镜头(lens),传感器(sensor),图像处理芯片(backend ic) 数字信号处理芯片(DSP),软板(fpc)
    * 2、Camera主体分为四层
