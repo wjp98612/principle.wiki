@@ -49,6 +49,7 @@ AMS通过attachApplication将ApplicationThread绑定到AMS.ApplicationThread是A
     * 1、jdk1.7数组+链表（16个元素）,jdk1.8数组+链表（8个元素）+红黑树,超过8个元素转化红黑树。
     * 2、扩容机制，出现hash碰撞且到达0.75因子。
     * 3、put源码 -new HashMapEntry(),在每个数组元素上都有一个链表结构，当数据被Hash后，得到数组下标，把数据放在对应下标元素的链表上。
+
 **三 Binder和Linux进程通讯**
 
     * 1、Binder基于C/S架构：Client、Server、Binder驱动 ServiceMannager。
@@ -108,11 +109,13 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
 六 ArrayList LinkedList
 
    * 1、ArrayList快速随机访问（RandomAcess）内存地址不连续；LinkedList增删快，查询慢，是由于链表支持顺序访问，内存地址连续。
+
 七 动态字节码 BCEL、Javassist、ASM、CGLib
 
    * 1、在ASM代码实现里，最主要的就是访问中模式。
    * 2、classReader是ASM入口：传入一个classvistor，这个vistor实现vistuethod。
    * 3、Instrument是JVM提供的一个可以修改已加载类文件的类库，tansform方法会在类文件被加载时调用。
+
 八 Synchronized、Lock、ThreadLocal、Volatile
 
 * A: Synchronized
@@ -136,6 +139,7 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
    * 1、等待阻塞: 运行线程执行o.wait（），jvm会把该线程放入等待队列
    * 2、同步阻塞: lock-锁池
    * 3、其它阻塞: 执行sleep或join方法时、或者发生了I/O请求时，jvm会把该线程置为阻塞状态
+
 九 网络七层架构
 
    * 1、物理层: 定义物理设备标准、网线接口类型、传输速率、比特率
@@ -145,6 +149,7 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
    * 5、会话层: 建立传输的会话
    * 6、表示层: 对数据解析加密
    * 7、应用层: ftp（文件下载）等
+
 十 TCP三次握手
 
    * 1、主机A发送位码syn=1，随机产生seq number=12345数据包到服务器,主机B由syn=1知道，A要求建立连接
@@ -152,11 +157,13 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
    * 3、主机A收到后检查ack number是否正确，主机A再发送ack=number ,B机确认后连接成功
 * A: 断开四次握手
    * 1、tcp半关闭造成的断开需要四次握手，tcp是双全工（数据在两个方向同时传输），所以进行关闭时，每次都得需要单独关闭，单方向就是半关闭。
+
 十一 HTTP原理
 
    * 1、地址解析、协议名http、主机名、端口号
    * 2、封装http请求数据包
    * 3、封装tcp包，并建立连接
+
 十二 HTTPS原理
 
    * 1、服务器将携带的公钥向数字证书机构申请证书。
@@ -167,6 +174,7 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
    * 6、服务器使用私钥解密。获取报文信息及随机串。
    * 7、解密后服务器发送握手消息给客户端。
    * 8、客户端接受握手消息，握手结束，双方确定加密算法(使用随机串确定的对称性加密)，开始传输。
+
 十三 TCP和UDP
 
    * 1、udp无需三次握手，头部开销小是有八字节，在传输数据报文时很高效。并把所有接受的消息都放到缓冲区队列中，因此接受数据更方便
@@ -177,6 +185,7 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
    * 2、使用校验来检测报文段的错误
    * 3、使用确认和计时器来检测和纠正丢包或延时
    * 4、tcp头部为20字节
+
 十四 Java泛型
 
    * 1、类型通配符: 一般使用？代替的类型参数
@@ -186,9 +195,11 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
    * 3、无限制通配符：<?>
    * 4、<? extends E> 声明类型的上限，类型可能是指定类型，也有可能是此类型的子类
    * 5、<? super E> 声明类型的下限，类型可能是指定类型，也有可能是此类型的父类
+
 十四 Java 装箱和拆箱
    * 1、装箱: 就是把包装器类型转换基本数据类型 如 Integer i = 10;
    * 2、拆箱: 就是把基本数据类型转换为包装器类型 如 int n = i;
+
 十五 JNI基础
 
    * 1、jni原理
@@ -196,16 +207,19 @@ Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM�
      * B：JNIEnv: javavm在线程中的代码，每个线程只有一个，jni可能有很多jnienv
      * a：调用java函数：jnieny代表了java执行环境,能够使用jnieny调用java代码
      * b: 操作java代码: java对象传入jni层就是jobject
+
 十六 Okio
 
    * 1、以Segment作为存储结构，移动segment引用，不用copy数据（一个缓冲区到另一个缓冲区）。
    * 2、segment能通过split()进行分割，可实现数据共享。
    * 3、Source对应输入流，Sink对应输出流
+
 十七 BroadCast
 
    * 1、LocalBroadCast是应用内，基于Handler实现的通讯。
    * 2、BroadCast是全局的。基于Binder实现通讯。
    * 3、静态注册会一直存在，动态则是代码注册和注销。
+
 十八 Camera
 
    * 1、相机模组由镜头(lens),传感器(sensor),图像处理芯片(backend ic) 数字信号处理芯片(DSP),软板(fpc)
