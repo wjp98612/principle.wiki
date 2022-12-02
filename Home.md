@@ -86,7 +86,7 @@ AMS通过attachApplication将ApplicationThread绑定到AMS.ApplicationThread是A
 
    * 1、实现种类：CGLIB、ASM、AspectJ、JavaProxy、Javassist、Instrumentation；字节码操作集合。
 
-**二动态代理**
+**二 动态代理**
 
    * 2、JavaProxy
        * a: 程序运行期间通过JVM反射等机制动态生成代理类,解决了静态代理的不灵活问题(每一个被代理的目标类都需都类代码修改)
