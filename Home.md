@@ -82,10 +82,12 @@ AMS通过attachApplication将ApplicationThread绑定到AMS.ApplicationThread是A
        a：在内存中获取原来字节码，通过工具(ASM、Javaasist)来修改它的byte[]数组，得到一个新的byte数组
        b：使修改后的字节码生效。自定义ClassLoader来加载修改后的字节码；替换原来字节码：在JVM加载Class时，拦截，返回修改后的自己字节码，或者运行时，使用Instrumentation.redefineClasses替换原来字节码。
 
-## AOP(面向切面编程)
+**一 AOP(面向切面编程)**
 
    * 1、实现种类：CGLIB、ASM、AspectJ、JavaProxy、Javassist、Instrumentation；字节码操作集合。
-## 动态代理
+
+**二动态代理**
+
    * 2、JavaProxy
        * a: 程序运行期间通过JVM反射等机制动态生成代理类,解决了静态代理的不灵活问题(每一个被代理的目标类都需都类代码修改)
        * b：自定义实现一个InvocationHandler，在invoke方法增强
@@ -94,7 +96,9 @@ AMS通过attachApplication将ApplicationThread绑定到AMS.ApplicationThread是A
    * 3、CGLIB
        * 当某个类没有实现接口时，可以通过CGLIB创建一个继承实现类的子类，用Asm库动态修改子类的代码实现AOP效果
        * 缺点：不能对final修饰的类或方法进行增强。
-## ASM
+
+**三 ASM**
+
    * 1、直接生产.class字节码文件，在类被载入JVM之前动态修改类行为。
    * 2、应用场景AOP、热部署、修改其他jar包中的类
    * 3、字节码操作的过程
@@ -105,7 +109,9 @@ AMS通过attachApplication将ApplicationThread绑定到AMS.ApplicationThread是A
        * a：首先在ClassVisitor中的visitMethod方法用于判断当前读取的字节码文件的哪个方法了，当读取到我们想进行增强的方法时，交给MethodVisitor对原方法增强。
        * b: MethodVisitor对具体方法增强,visitCode会在某个方法被访问时调用，因此前置增强逻辑在这里编写，visitlnsn会在无参数的指令的执行时调用,退出语句reture被调用时就会调用visitlnsn方法，因此后置增强逻辑在这里编写。
        * c: 具体的增强指令visitFieldlnsn,visitMethodlnsn,不是java语句级别的，需要对字节码指令有一定了解(ASM可以生成)
-## JavaAssist
+
+**四 JavaAssist**
+
    * 1、ASM虽然可以达到修改字节码效果，但是代码更偏底层，是一个虚拟机指令，不好记忆与Java语言的编程习惯有较大差距
    * 2、直接使用java编码就可以动态改变类或动态生成类
       * a：ClassPool：保存CtClass的池子，通过classPool.get(类全路经名)来获取CtClass
@@ -113,11 +119,15 @@ AMS通过attachApplication将ApplicationThread绑定到AMS.ApplicationThread是A
       * c：CtMethod：对应类中的方法
       * d：CtField：对应类中的属性、变量
    * 3、缺点：无法在运行时动态加载类
-## Instrumentation
+
+**五 Instrumentation**
+
    * 1、instrumentation是JVM提供的一个可以修改已加载类的类库
    * 2、instrumentation支持运行时对类定义的修改.
    * 3、实现ClassFileTransformer接口，定义一个类转换器。接口中的transform()方法会在类文件被加载时调用.
-## JavaAgent
+
+**六 JavaAgent**
+
    * 1、借助Agent将Instrumentation注入到运行的JVM中
    * 2、Agent是JVMTI的一种实现，Agent有两种启动方式
       * a：随Java进程启动而启动，java -agentlib
